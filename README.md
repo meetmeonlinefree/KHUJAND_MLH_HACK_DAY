@@ -1,121 +1,135 @@
-# Навигатор кружков и секций в Худжанде
+# Khujand Activities & Clubs Navigator
 
-> **Khujand Hack Day ’26** · 29.11.2026 · American Space Khujand  
-> **Трек / тема:** 02 — «Умный город» (социальные и семейные сервисы)  
-> **Команда:** Neuronit  
-> **Номинация:** Best Use of the Google Gemini API
+> **Khujand Hack Day ’26** · November 29, 2026 · American Space Khujand  
+> **Track / Topic:** 02 — Smart City (Social & Family Services)  
+> **Team:** Neuronit  
+> **Special Category:** Best Use of the Google Gemini API
 
-Веб-приложение на **PHP / Laravel + MySQL** с интеграцией **Google Gemini API** в минималистичном стиле Google Поиска, которое за 1 минуту помогает родителям детей и подростков 5–16 лет в Худжанде подобрать реальные кружки, секции и образовательные центры, составить сбалансированную неделю без перегрузки и подготовиться к первому занятию.
+A **PHP / Laravel + MySQL** web application powered by the **Google Gemini API** in a minimalist Google Search-inspired interface. In under 1 minute, it helps parents of children and teens aged 5–16 in Khujand (Tajikistan) discover real local clubs, sports sections, and learning centers, generate a balanced weekly schedule without overload, and prepare safely for the first class.
 
----
-
-## 1. О проекте
-
-### Какую проблему мы решаем
-Сегодня родители в Худжанде ищут кружки и секции для детей хаотично — по разрозненным родительским чатам, случайным сторис в соцсетях и рекомендациям знакомых. Запись часто происходит «наобум»: без учёта 1-й или 2-й школьной смены, дороги между правым и левым берегом Сырдарьи, семейного бюджета в сомони и времени на отдых. В результате дети сталкиваются с перегрузкой и усталостью, а родители — со скрытыми расходами и непроверенными условиями.
-
-### Наше решение
-**«Навигатор кружков и секций в Худжанде»** превращает свободный текстовый или голосовой запрос родителя (на **English**, **Русском** или **Тоҷикӣ**) в понятный структурированный план:
-1. Подбор **3–4 подходящих центров и секций в Худжанде** с опорой на локальный каталог MySQL (`khujand_places`).
-2. **Сбалансированный недельный план без перегрузки** с учётом школьной смены, домашних заданий и дней отдыха.
-3. **5 конкретных вопросов тренеру / администратору** перед оплатой (безопасность, квалификация, пробное занятие, размер группы, скрытые доплаты).
-4. **Чек-лист подготовки к первому занятию** (5 практичных пунктов для ребёнка и семьи).
+![Khujand Activities & Clubs Navigator — Home Search Screen](docs/screenshots/01-home-search.png)
 
 ---
 
-## 2. Ключевые возможности
+## 1. About the Project
 
-- **Минималистичный интерфейс в стиле Google Поиска:**
-  - Свободная авторасширяемая строка поиска, 4 готовых чипса-примера (запуск в 1 клик) и плавный переход в режим выдачи структурированных результатов.
-  - Пошаговый индикатор загрузки и удобные семейные действия: **«Скопировать план для семьи»** (готовый формат для Telegram/WhatsApp с адресами и телефонами) и **«Распечатать / PDF»** с чистыми print-стилями.
-- **Персональный план через Google Gemini API:**
-  - Структурированный JSON-ответ (`summary`, `voice_summary`, `recommended_activities`, `weekly_plan`, `safety_questions`, `preparation_checklist`) с интерактивными чекбоксами и привязкой к реальным центрам Худжанда.
-- **Голосовой ввод и озвучка ответа через Gemini API:**
-  - Запись голоса с микрофона в браузере (`MediaRecorder` -> `POST /search-voice`) с автоматическим определением языка (**Тоҷикӣ / Русский / English**), расшифровкой речи и мгновенным подбором плана на этом же языке.
-  - Озвучка итогового ответа голосом самого Gemini (**Gemini TTS** -> `POST /speak`, HTML5 `<audio>` плеер, выбор голоса `Aoede` / `Puck` / `Kore`, переключатель автоозвучки) и безопасный fallback на `window.speechSynthesis`.
-- **Мультиязычность интерфейса (`en`, `ru`, `tg`):**
-  - Основной язык по умолчанию — **English (`en`)**; в верхней панели доступен мгновенный переключатель **English / Русский / Тоҷикӣ** с сохранением выбора в сессии Laravel, cookie и `localStorage`.
-  - Полный перевод интерфейса, карточек каталога, модального окна «О проекте и проблеме», истории и системных уведомлений.
-- **Локальный каталог Худжанда (90 позиций, 13 категорий) + история в MySQL:**
-  - База `khujand_places` содержит **90 записей** по **13 категориям** (языки и образование, IT и программирование, робототехника и STEM, экзамены и олимпиады НЦТ/IELTS, ментальная арифметика и память, клубы и развитие, спорт и плавание, спорт и секции, творчество и искусство, музыка/танцы/театр, шахматы и настольные игры, природа/туризм/экология, ремесла/шитьё/кулинария).
-  - У каждой карточки: кастомная SVG-иллюстрация по направлению, логотип центра (с надёжным fallback на инициалы), возраст, адрес со ссылкой на карту, график, кликабельный телефон (`tel:`) или честная пометка об уточнении при записи.
-  - Фильтрация по категориям, возрасту (`5–7`, `8–11`, `12–16`), живой поиск и пагинация («Показать ещё 12 / Показать все / Свернуть»).
-  - Каждый успешный текстовый или голосовой запрос автоматически сохраняется в MySQL (`search_queries`) и открывается из панели **«История запросов»** за 1 клик.
+### The Problem
+Parents in Khujand typically search for extracurricular activities through scattered messaging chats, temporary social media stories, and word of mouth. Enrolling by guesswork — without accounting for 1st/2nd school shifts, commute across the Syr Darya river, family budget in Somoni (TJS), and rest — often results in child burnout, scheduling conflicts, and unexpected costs.
+
+### Our Solution
+**Khujand Activities & Clubs Navigator** converts a parent's free-form text or voice request (in **English**, **Russian**, or **Tajik**) into an actionable family plan grounded in real Khujand institutions:
+1. **3–4 Relevant Khujand Centers & Clubs** matched from our verified MySQL catalog (`khujand_places`) with addresses, Google Maps links, schedules, and clickable phone numbers.
+2. **A Balanced Weekly Plan Without Overload** tailored around Khujand school shifts, homework, and mandatory rest days.
+3. **5 Safety Questions Before Paying** covering coach qualifications, group size, trial classes, safety conditions, and hidden fees.
+4. **First-Day Preparation Checklist** with 5 practical steps for the child and parents.
+
+![About & Problem Modal](docs/screenshots/03-about-modal.png)
 
 ---
 
-## 3. Как и зачем используется Google Gemini API (Best Use of the Google Gemini API)
+## 2. Key Features & Screenshots
 
-Вся интеллектуальная и мультимодальная логика вынесена в сервис `App\Services\GeminiNavigatorService` (`app/Services/GeminiNavigatorService.php`) и настраивается через `.env` (`GEMINI_API_KEY`, `GEMINI_MODEL=gemini-2.5-flash`, `GEMINI_TTS_MODEL=gemini-2.5-flash-preview-tts`, `GEMINI_TTS_VOICE=Aoede`):
+### Google Search-Style UX & Instant AI Results
+- Clean centered search hero with auto-expanding input, **4 one-click example chips**, and smooth transition to structured search results.
+- Built-in **Copy Plan for Family** (formatted for Telegram/WhatsApp with verified addresses and phone numbers) and **Print / PDF** (`window.print()` with clean A4 print styles).
 
-1. **Структурированный JSON-анализ текстового запроса (`generatePlan`)**
-   - Вызов `https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent` через Laravel `Http` facade с `responseMimeType: "application/json"` и строгой схемой `responseSchema`.
-   - В системный промпт передаётся реальный локальный каталог из MySQL (`khujand_places` — 90 позиций, `local_categories` — 12 справочных направлений), чтобы Gemini опирался на реальные центры, районы, школьные смены и бюджеты Худжанда, а не выдумывал адреса и телефоны.
-2. **Генерация сбалансированной недели и чек-листов безопасности**
-   - На основе возраста, интересов, ограничений по времени и бюджета Gemini формирует расписание без перегрузки (с днями отдыха), 5 конкретных вопросов для проверки тренера/секции и 5 шагов подготовки к первому занятию.
-3. **Мультиязычность на 3 языках (`en`, `ru`, `tg`)**
-   - При запросе передаётся активная локаль интерфейса (`en` по умолчанию). Если родитель пишет или говорит на русском, таджикском или английском — Gemini определяет язык (`detected_language`) и формирует весь ответ строго на языке пользователя.
-4. **Мультимодальный голосовой ввод (`analyzeVoiceQuery` -> `POST /search-voice`)**
-   - Записанное с микрофона аудио передаётся напрямую в Gemini через `inlineData` (`mimeType` + base64 `data`). За один мультимодальный вызов Gemini расшифровывает речь (`transcribed_query`) на таджикском, русском или английском языке, определяет язык и сразу строит полный план с привязкой к каталогу Худжанда.
-5. **Озвучка ответа голосом Gemini (`synthesizeSpeech` -> `POST /speak`)**
-   - Используется Gemini TTS (`gemini-2.5-flash-preview-tts` с `responseModalities: ["AUDIO"]` и `speechConfig` / `prebuiltVoiceConfig`). Сырой поток `audio/L16` (PCM 24 kHz) автоматически упаковывается на бэкенде в стандартный WAV (`audio/wav`) для воспроизведения в HTML5 `<audio>`.
-   - Для надёжности на живом демо предусмотрен автоматический fallback моделей при временных ошибках/404/503 и плавный переход на `window.speechSynthesis` на клиенте.
+![Gemini AI Overview, Gemini Voice Player & Recommended Khujand Centers](docs/screenshots/04-gemini-results-overview.png)
 
-> **Важная оговорка о достоверности данных:**  
-> Каталог Худжанда собран из открытых источников и официальных страниц организаций без выдумывания номеров телефонов и адресов. Актуальное расписание возрастных групп, стоимость абонемента и наличие свободных мест у конкретных центров и секций родителям рекомендуется уточнять напрямую при записи.
+### Balanced Weekly Schedule & Interactive Checklists
+- Clear day-by-day schedule highlighting active sessions, homework buffers, and recovery/rest days.
+- Interactive checkable **5 Safety Questions Before Paying** and **First-Day Preparation Checklist** with live progress counters.
+
+![Balanced Weekly Plan Without Overload](docs/screenshots/05-weekly-plan.png)
+
+![5 Safety Questions Before Paying & First-Day Preparation Checklist](docs/screenshots/06-safety-and-checklist.png)
+
+### Verified Khujand Catalog (90 Places, 13 Categories) & MySQL History
+- **90 real & grounded Khujand entries** stored in MySQL (`khujand_places`) across **13 categories**: Languages & Education, IT & Programming, Robotics & STEM, Exams & Olympiads (NCT / IELTS), Mental Math & Memory, Clubs & Personal Growth, Sports & Swimming, Sports & Athletics, Arts & Creativity, Music/Dance/Theater, Chess & Board Games, Nature/Outdoors/Eco, and Crafts/Sewing/Culinary.
+- Each card features a bespoke **SVG direction illustration**, **center logo** (with automatic monogram fallback so images never break), age range, address + Google Maps link, schedule, clickable `tel:` phone number (or honest *"Check upon enrollment"* note), and a 1-click **"Build plan with Gemini AI"** button.
+- Fast filtering by category, age bracket (`5–7`, `8–11`, `12–16`), live search, and lightweight pagination (**Show 12 more / Show all / Collapse**).
+- Every successful text or voice query is saved in MySQL (`search_queries`) and can be reopened in 1 click from **History (MySQL)**.
+
+![Khujand Centers, Clubs & Sports Catalog (90 options)](docs/screenshots/02-khujand-catalog.png)
+
+### Trilingual Interface (`en`, `ru`, `tg`) & Gemini Voice I/O
+- **English (`en`)** is the default primary language, with a 3-way switcher in the top bar (**English / Русский / Тоҷикӣ**) persisted across Laravel sessions, cookies, and `localStorage`.
+- **Voice Input (`MediaRecorder` -> `POST /search-voice`)**: Speak naturally in Tajik, Russian, or English; Gemini transcribes and responds strictly in the spoken language.
+- **Gemini Voice Output (`POST /speak`)**: Listen to the personalized summary read aloud by Gemini TTS (`Aoede`, `Puck`, `Kore` voices) via an HTML5 `<audio>` player, with an auto-speak toggle and graceful browser `window.speechSynthesis` fallback.
 
 ---
 
-## 4. Технологический стек, архитектура и правила хакатона
+## 3. How We Use Google Gemini API (Best Use of the Google Gemini API)
 
-### Технологический стек
-- **Backend:** PHP 8.1+, Laravel 10 (`Http` facade, Eloquent ORM, локализация `lang/{en,ru,tg}`)
-- **База данных:** MySQL 8 (локальная среда Laragon)
-- **Frontend:** Blade-шаблоны, Tailwind CSS (CDN), Vanilla JavaScript, HTML5 `MediaRecorder` и `<audio>` (без тяжёлой сборки фронтенда)
-- **AI / Voice:** Google Gemini API (Structured JSON Output, Multimodal Audio Input, Gemini TTS)
+All Gemini integrations are encapsulated in `App\Services\GeminiNavigatorService` (`app/Services/GeminiNavigatorService.php`) and configured via `.env` (`GEMINI_API_KEY`, `GEMINI_MODEL=gemini-2.5-flash`, `GEMINI_TTS_MODEL=gemini-2.5-flash-preview-tts`, `GEMINI_TTS_VOICE=Aoede`):
 
-### Основные файлы и маршруты проекта
-| Компонент | Путь в репозитории | Назначение |
+1. **Catalog-Grounded Structured JSON Generation (`generatePlan`)**
+   - Calls `https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent` via Laravel's `Http` facade with `responseMimeType: "application/json"` and a strict `responseSchema`.
+   - Injects all **90 verified Khujand places** (`khujand_places`) and **12 local category benchmarks** (`local_categories`) from MySQL into the system prompt so Gemini recommends real Khujand venues with exact `place_id` hydration rather than hallucinating addresses or phone numbers.
+2. **Overload-Free Scheduling & Family Safety Checklists**
+   - Uses Khujand school shift constraints (1st shift 08:00–13:00, 2nd shift 13:30–18:00) and city geography to produce realistic weekly plans, 5 tailored safety questions, and a 5-step preparation checklist.
+3. **Multilingual Understanding & Automatic Language Matching (`en`, `ru`, `tg`)**
+   - Synchronizes with the active UI locale (`en` default) while automatically respecting the user's written or spoken language (`English`, `Russian`, or `Tajik`) and returning `detected_language` + localized `voice_summary`.
+4. **Multimodal Voice Recognition (`analyzeVoiceQuery` -> `POST /search-voice`)**
+   - Streams browser-recorded audio (`MediaRecorder` Blob) directly to Gemini via `inlineData` (`mimeType` + base64 `data`). In a single multimodal call, Gemini transcribes speech (`transcribed_query`) across Tajik, Russian, and English and generates the complete structured plan.
+5. **Gemini Native Audio / TTS (`synthesizeSpeech` -> `POST /speak`)**
+   - Calls Gemini TTS with `responseModalities: ["AUDIO"]` and `speechConfig` (`prebuiltVoiceConfig`). Raw `audio/L16` PCM streams (24 kHz) are automatically wrapped with a standard 44-byte RIFF/WAVE header (`audio/wav`) on the backend for reliable cross-browser HTML5 `<audio>` playback.
+   - Built-in automatic model fallback and friendly localized error handling ensure zero crashes during live demos.
+
+> **Data Accuracy Disclaimer:**  
+> All Khujand catalog contacts were collected from official websites and open public directories without fabricating phone numbers or street addresses. Parents are advised to confirm exact group timetables, fees, and spot availability directly with the center before enrollment.
+
+---
+
+## 4. Tech Stack, Architecture & Hackathon Compliance
+
+### Tech Stack
+- **Backend:** PHP 8.1+, Laravel 10 (`Http` facade, Eloquent ORM, `lang/{en,ru,tg}` localization)
+- **Database:** MySQL 8 (Laragon local environment)
+- **Frontend:** Blade templates, Tailwind CSS (CDN), Vanilla JavaScript, HTML5 `MediaRecorder` & `<audio>` (zero build-step overhead)
+- **AI & Audio:** Google Gemini API (Structured JSON, Multimodal Audio Input, Gemini TTS)
+
+### Project Structure & Routes
+| Component | Path | Purpose |
 |---|---|---|
-| Маршруты | `routes/web.php` | `GET /`, `POST /search`, `POST /search-voice`, `POST /speak`, `GET /places`, `GET /history`, `GET /history/{searchQuery}`, `POST /locale`, `GET /locale/{lang}` |
-| Контроллер | `app/Http/Controllers/NavigatorController.php` | Обработка поиска, голосовых запросов, TTS, каталога, истории и переключения языка |
-| Сервис Gemini | `app/Services/GeminiNavigatorService.php` | Текстовый подбор, мультимодальное распознавание речи, генерация голоса Gemini TTS и гидратация контактов из MySQL |
-| Middleware локали | `app/Http/Middleware/SetLocale.php` | Выбор и сохранение языка (`en` по умолчанию, `ru`, `tg`) |
-| Модели | `app/Models/SearchQuery.php`, `KhujandPlace.php`, `LocalCategory.php` | История запросов, каталог 90 мест Худжанда, справочник категорий |
-| Миграции | `database/migrations/2026_03_01_000001..000003_*.php` | Таблицы `search_queries`, `local_categories`, `khujand_places` |
-| Сидеры | `database/seeders/LocalCategorySeeder.php`, `KhujandPlaceSeeder.php`, `KhujandAdditionalPlacesSeeder.php` | Наполнение 12 справочных направлений и 90 уникальных мест Худжанда |
-| Словари | `lang/en/ui.php`, `lang/ru/ui.php`, `lang/tg/ui.php` | Полная локализация интерфейса и системных сообщений |
-| Представления | `resources/views/layouts/app.blade.php`, `resources/views/navigator/index.blade.php`, `partials/*` | Google-стиль интерфейса, каталог, модалка «О проекте», панель истории |
-| Тесты | `tests/Feature/NavigatorTest.php` | 8 feature-тестов (80 проверок) маршрутов, локалей, каталога, MySQL, voice и TTS |
+| Web Routes | `routes/web.php` | `GET /`, `POST /search`, `POST /search-voice`, `POST /speak`, `GET /places`, `GET /history`, `GET /history/{searchQuery}`, `POST /locale`, `GET /locale/{lang}` |
+| Controller | `app/Http/Controllers/NavigatorController.php` | Search, voice upload, Gemini TTS, catalog JSON, MySQL history, and locale switching |
+| Gemini Service | `app/Services/GeminiNavigatorService.php` | Structured text planning, multimodal voice analysis, Gemini TTS + PCM-to-WAV packaging, and MySQL place hydration |
+| Locale Middleware | `app/Http/Middleware/SetLocale.php` | Enforces `en` default and persists `en` / `ru` / `tg` via session, cookie, query, and AJAX headers |
+| Models | `app/Models/SearchQuery.php`, `KhujandPlace.php`, `LocalCategory.php` | Saved search history, 90 Khujand places, and local category reference |
+| Migrations | `database/migrations/2026_03_01_000001..000003_*.php` | `search_queries`, `local_categories`, and `khujand_places` schemas |
+| Seeders | `database/seeders/LocalCategorySeeder.php`, `KhujandPlaceSeeder.php`, `KhujandAdditionalPlacesSeeder.php` | Seeds 12 local categories and 90 unique Khujand centers/sections |
+| Translations | `lang/en/ui.php`, `lang/ru/ui.php`, `lang/tg/ui.php` | Complete English, Russian, and Tajik UI & error dictionaries |
+| Views | `resources/views/layouts/app.blade.php`, `resources/views/navigator/index.blade.php`, `partials/*` | Google Search UI, illustrated catalog, About modal, and History drawer |
+| Feature Tests | `tests/Feature/NavigatorTest.php` | 8 automated feature tests (80 assertions) covering locales, catalog, MySQL, search, voice upload, and WAV TTS |
 
-### Соблюдение правил Khujand Hack Day ’26
-Весь исходный код, структура базы данных, наполнение каталога и интерфейс проекта созданы во время хакатона **Khujand Hack Day ’26** (начиная с **10:00 29.11.2026**). В разработке использовались современные AI-ассистенты (включая **Google Antigravity** и **Google Gemini**), открытые библиотеки (Laravel, Tailwind CSS) и внешние API в полном соответствии с правилами мероприятия.
+### Khujand Hack Day ’26 Compliance
+All project code, database schemas, seed data, and UI templates were built during **Khujand Hack Day ’26** (starting at **10:00 on November 29, 2026**). AI coding assistants (including **Google Antigravity** and **Google Gemini**), open-source libraries (Laravel, Tailwind CSS), and external APIs were used in full accordance with the hackathon rules.
 
 ---
 
-## 5. Инструкция по запуску в Laragon (Windows)
+## 5. Local Setup Guide (Laragon on Windows)
 
-### Шаг 1. Подготовка среды в Laragon
-1. Установите и откройте **Laragon** (PHP 8.1+, MySQL 8, Apache/Nginx).
-2. Нажмите **Start All**, чтобы запустить веб-сервер и MySQL.
-3. Убедитесь, что проект находится в папке `C:\laragon\www\khujand-navigator` и в MySQL создана база данных `khujand_navigator` (например, через Laragon `Database` -> HeidiSQL / phpMyAdmin или командой `CREATE DATABASE khujand_navigator;`).
+### Step 1. Start Laragon & Prepare MySQL
+1. Open **Laragon** (PHP 8.1+, MySQL 8, Apache/Nginx) and click **Start All**.
+2. Place the project in `C:\laragon\www\khujand-navigator`.
+3. Create the MySQL database `khujand_navigator` (via Laragon `Database` -> HeidiSQL / phpMyAdmin or `CREATE DATABASE khujand_navigator;`).
 
-### Шаг 2. Установка зависимостей и настройка `.env`
-Откройте терминал Laragon (`Menu -> Terminal`) и перейдите в папку проекта:
+### Step 2. Install Dependencies & Configure `.env`
+Open Laragon Terminal (`Menu -> Terminal`):
 ```bash
 cd C:\laragon\www\khujand-navigator
 composer install
 ```
 
-Если файл `.env` ещё не создан, скопируйте его из шаблона и сгенерируйте ключ приложения:
+If `.env` does not exist yet:
 ```bash
 copy .env.example .env
 php artisan key:generate
 ```
 
-Откройте `.env` и проверьте настройки базы данных и Google Gemini API:
+Update `.env` with your MySQL credentials and Google Gemini API key:
 ```env
-APP_NAME="Навигатор кружков и секций в Худжанде"
+APP_NAME="Khujand Activities & Clubs Navigator"
 APP_URL=http://127.0.0.1:8000
 
 DB_CONNECTION=mysql
@@ -125,32 +139,32 @@ DB_DATABASE=khujand_navigator
 DB_USERNAME=root
 DB_PASSWORD=
 
-GEMINI_API_KEY=ваш_ключ_из_Google_AI_Studio
+GEMINI_API_KEY=your_google_ai_studio_api_key
 GEMINI_MODEL=gemini-2.5-flash
 GEMINI_TTS_MODEL=gemini-2.5-flash-preview-tts
 GEMINI_TTS_VOICE=Aoede
 ```
 
-### Шаг 3. Миграции и наполнение базы MySQL
-Выполните миграции и сидеры (создадутся таблицы `search_queries`, `local_categories`, `khujand_places` и загрузятся все **90 записей** каталога Худжанда):
+### Step 3. Run Migrations & Seeders
+Create all tables and populate all **90 Khujand places** and **12 local categories**:
 ```bash
 php artisan migrate --seed
 ```
 
-### Шаг 4. Локальный запуск сайта
-- **Вариант 1 (рекомендуется для работы микрофона без настройки SSL):**
+### Step 4. Run Locally
+- **Option 1 (Recommended — enables browser microphone immediately without SSL setup):**
   ```bash
   php artisan serve
   ```
-  Откройте в браузере: **[http://127.0.0.1:8000](http://127.0.0.1:8000)** *(Chrome/Edge считают `127.0.0.1` безопасным контекстом, поэтому голосовой ввод с микрофона работает сразу).*
-- **Вариант 2 (виртуальный хост Laragon):**
-  Откройте **[http://khujand-navigator.test](http://khujand-navigator.test)** *(для работы микрофона на `.test` домене включите SSL в Laragon: `Menu -> Apache/Nginx -> SSL -> Enabled` и откройте `https://khujand-navigator.test`)*.
+  Open **[http://127.0.0.1:8000](http://127.0.0.1:8000)** in Chrome or Edge.
+- **Option 2 (Laragon Virtual Host):**
+  Open **[http://khujand-navigator.test](http://khujand-navigator.test)** *(for microphone access on `.test`, enable SSL in Laragon via `Menu -> Apache/Nginx -> SSL -> Enabled` and use `https://khujand-navigator.test`)*.
 
-### Шаг 5. Проверка автотестов (опционально)
+### Step 5. Run Feature Tests (Optional)
 ```bash
 php artisan test --filter=NavigatorTest
 ```
 
 ---
 
-*Сделано командой **Neuronit** на **Khujand Hack Day ’26** для семей города Худжанд.*
+*Built with care by **Team Neuronit** at **Khujand Hack Day ’26** for families in Khujand.*
