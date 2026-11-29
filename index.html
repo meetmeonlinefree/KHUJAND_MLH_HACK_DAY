@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khujand Activities &amp; Clubs Navigator — Gemini AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        gblue: '#1A73E8',
+                        gred: '#EA4335',
+                        gyellow: '#FBBC04',
+                        ggreen: '#34A853',
+                        gink: '#202124',
+                        gmuted: '#5F6368',
+                        gborder: '#DFE1E5',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body class="min-h-screen flex flex-col bg-white text-gink">
+
+<div id="app-shell" data-mode="home" data-locale="en" class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar (Google Search Style + API Key + Language Switcher) -->
+    <header id="top-header" class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-transparent transition-all duration-200">
+        <div class="mx-auto max-w-7xl px-3 sm:px-6">
+            <div class="flex items-center justify-between h-14 sm:h-16 gap-2">
+                <button type="button" id="brand-home-btn" class="flex items-center gap-2 text-left group focus:outline-none shrink-0">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gray-50 border border-gray-200 group-hover:border-blue-200 transition">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none">
+                            <circle cx="8" cy="8" r="3" fill="#4285F4"/>
+                            <circle cx="16" cy="8" r="3" fill="#EA4335"/>
+                            <circle cx="8" cy="16" r="3" fill="#FBBC04"/>
+                            <circle cx="16" cy="16" r="3" fill="#34A853"/>
+                        </svg>
+                    </span>
+                    <div class="leading-tight">
+                        <span id="header-brand-title" data-i18n="brand_short" class="font-display text-sm sm:text-base font-bold text-gink group-hover:text-gblue transition hidden sm:inline">
+                            Navigator · Khujand
+                        </span>
+                        <span data-i18n="smart_city_badge" class="hidden 2xl:inline-block ml-1.5 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-gblue">
+                            Smart City
+                        </span>
+                    </div>
+                </button>
+
+                <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto">
+                    <nav class="flex items-center gap-1" aria-label="Main navigation">
+                        <button type="button" id="nav-search-btn" class="inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium text-gblue bg-blue-50/80 transition shrink-0">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                            </svg>
+                            <span data-i18n="nav_search">Search</span>
+                        </button>
+
+                        <button type="button" id="nav-catalog-btn" class="inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium text-gmuted hover:text-gink hover:bg-gray-100 transition shrink-0">
+                            <span data-i18n="nav_catalog">Catalog</span>
+                            <span id="nav-catalog-count" class="inline-flex min-w-[20px] items-center justify-center rounded-full bg-emerald-50 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-700">90</span>
+                        </button>
+
+                        <button type="button" id="nav-about-btn" class="inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium text-gmuted hover:text-gink hover:bg-gray-100 transition shrink-0">
+                            <span data-i18n="nav_about">About</span>
+                        </button>
+
+                        <button type="button" id="nav-history-btn" class="inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium text-gmuted hover:text-gink hover:bg-gray-100 transition shrink-0">
+                            <span data-i18n="nav_history">History</span>
+                            <span id="history-count-badge" class="inline-flex min-w-[20px] items-center justify-center rounded-full bg-gray-100 px-1.5 py-0.5 text-[11px] font-semibold text-gink">0</span>
+                        </button>
+                    </nav>
+
+                    <!-- Gemini API Key Settings Pill -->
+                    <button type="button" id="nav-apikey-btn" class="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-gink hover:border-blue-300 hover:bg-blue-50/40 transition shrink-0">
+                        <span id="apikey-status-dot" class="h-2 w-2 rounded-full bg-amber-400"></span>
+                        <span data-i18n="nav_api_key">API Key</span>
+                    </button>
+
+                    <!-- 3-Language Switcher -->
+                    <div class="inline-flex items-center rounded-full border border-gray-200 bg-gray-50/90 p-0.5 shrink-0" role="group" aria-label="Language switcher">
+                        <button type="button" data-switch-lang="en" class="lang-switch-btn rounded-full px-2.5 py-1 text-[11px] sm:text-xs font-semibold transition bg-white text-gblue shadow-xs border border-blue-100">English</button>
+                        <button type="button" data-switch-lang="ru" class="lang-switch-btn rounded-full px-2.5 py-1 text-[11px] sm:text-xs font-semibold transition text-gmuted hover:text-gink">Русский</button>
+                        <button type="button" data-switch-lang="tg" class="lang-switch-btn rounded-full px-2.5 py-1 text-[11px] sm:text-xs font-semibold transition text-gmuted hover:text-gink">Тоҷикӣ</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Docked Results Search Bar -->
+            <div id="results-search-dock" class="hidden pb-3.5 pt-1">
+                <form id="results-search-form" class="max-w-3xl">
+                    <div class="google-search-box flex items-center gap-2 rounded-3xl bg-white px-4 py-2">
+                        <svg class="h-5 w-5 text-gmuted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                        </svg>
+                        <textarea id="results-query-input" rows="1" data-i18n-placeholder="search_placeholder_results" placeholder="Ask in English, Русский, or Тоҷикӣ: age, interests, schedule..." class="w-full resize-none bg-transparent py-1 text-sm sm:text-base text-gink placeholder:text-gray-400 focus:outline-none leading-snug max-h-32"></textarea>
+                        <button type="button" id="results-clear-btn" class="hidden rounded-full p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition shrink-0">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                        <button type="button" data-start-voice class="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50/70 px-3 py-2 text-xs font-semibold text-gblue hover:bg-blue-100/80 transition shrink-0">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+                            </svg>
+                            <span data-i18n="btn_voice_short" class="hidden md:inline">Voice</span>
+                        </button>
+                        <button type="submit" class="inline-flex items-center gap-1.5 rounded-full bg-gblue px-4 py-2 text-xs sm:text-sm font-medium text-white hover:bg-blue-700 transition shrink-0 shadow-sm">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+                            </svg>
+                            <span data-i18n="btn_search" class="hidden sm:inline">Find with Gemini AI</span>
+                            <span data-i18n="btn_search_short" class="sm:hidden">Search</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- Gentle API Key Notice Banner (hidden once user sets a key) -->
+    <div id="api-key-banner" class="no-print hidden mx-auto w-full max-w-3xl px-4 pt-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-blue-100 bg-blue-50/70 px-4 py-3 text-xs sm:text-sm text-gink">
+            <div class="flex items-start gap-2.5">
+                <svg class="h-5 w-5 text-gblue shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+                </svg>
+                <span data-i18n="api_key_banner_text">Add your Google Gemini API key to generate live AI plans, or browse the 90-place catalog &amp; demo plans right away.</span>
+            </div>
+            <button type="button" data-open-apikey class="shrink-0 rounded-full bg-gblue px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 transition">
+                <span data-i18n="btn_set_api_key">Set API Key</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODE A: CENTERED GOOGLE SEARCH HOME + KHUJAND CATALOG SHOWCASE        -->
+    <!-- ===================================================================== -->
+    <div id="home-view" class="no-print flex-1 flex flex-col">
+        <main class="flex-1 flex flex-col justify-center px-4 sm:px-6 pt-10 pb-14 sm:pt-16 sm:pb-20">
+            <div class="mx-auto w-full max-w-3xl text-center">
+                <div class="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50/80 px-3.5 py-1 text-xs font-medium text-gmuted mb-5">
+                    <span class="flex items-center gap-1">
+                        <span class="h-2 w-2 rounded-full bg-[#4285F4]"></span>
+                        <span class="h-2 w-2 rounded-full bg-[#EA4335]"></span>
+                        <span class="h-2 w-2 rounded-full bg-[#FBBC04]"></span>
+                        <span class="h-2 w-2 rounded-full bg-[#34A853]"></span>
+                    </span>
+                    <span data-i18n="hackday_badge">Khujand Hack Day ’26 · Neuronit · Smart City</span>
+                </div>
+
+                <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-gink leading-[1.15]">
+                    <span data-i18n="hero_title_line1">Clubs &amp; Activities Navigator</span>
+                    <span data-i18n="hero_title_highlight" class="bg-gradient-to-r from-[#4285F4] via-[#1A73E8] to-[#34A853] bg-clip-text text-transparent">
+                        in Khujand
+                    </span>
+                </h1>
+
+                <p class="mt-4 mx-auto max-w-2xl text-sm sm:text-base text-gmuted leading-relaxed">
+                    <span data-i18n="hero_subtitle">Smart recommendations of real Khujand centers, balanced weekly schedules, and safety checklists for families powered by</span>
+                    <strong class="font-semibold text-gink">Gemini API</strong>
+                </p>
+
+                <!-- Main Google Search Box -->
+                <form id="home-search-form" class="mt-8 sm:mt-9">
+                    <div class="google-search-box rounded-[28px] bg-white px-4 sm:px-5 py-3 text-left">
+                        <div class="flex items-start gap-3">
+                            <svg class="h-5 w-5 text-gmuted mt-2.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                            </svg>
+
+                            <textarea id="home-query-input" rows="2" data-i18n-placeholder="search_placeholder_home" placeholder="Example: 10-year-old son, loves robotics and football, free after 15:00, medium budget..." class="w-full resize-none bg-transparent py-1.5 text-base sm:text-lg text-gink placeholder:text-gray-400 focus:outline-none leading-relaxed max-h-44"></textarea>
+
+                            <button type="button" id="home-clear-btn" class="hidden mt-1.5 rounded-full p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition shrink-0">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 pt-2.5">
+                            <span data-i18n="search_lang_hint" class="text-xs text-gmuted hidden md:inline">Supports English · Русский · Тоҷикӣ · auto-detected</span>
+                            <span data-i18n="search_lang_hint_short" class="text-xs text-gmuted md:hidden">English · Русский · Тоҷикӣ</span>
+
+                            <div class="ml-auto flex flex-wrap items-center gap-2">
+                                <button type="button" data-start-voice class="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50/75 px-4 py-2.5 text-xs sm:text-sm font-semibold text-gblue hover:bg-blue-100/80 transition">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+                                    </svg>
+                                    <span data-i18n="btn_voice">Speak with Gemini AI</span>
+                                </button>
+
+                                <button type="submit" class="inline-flex items-center gap-2 rounded-full bg-gblue px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-blue-700 hover:shadow transition">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+                                    </svg>
+                                    <span data-i18n="btn_search">Find with Gemini AI</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div id="home-error-box" class="hidden mt-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-left text-sm text-red-800"></div>
+
+                <!-- 4 Localized Example Chips -->
+                <div class="mt-7 text-left">
+                    <p data-i18n="examples_heading" class="text-xs font-medium uppercase tracking-wider text-gmuted text-center mb-3">Try an example in 1 click</p>
+                    <div id="example-chips-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                </div>
+
+                <!-- Instant Demo / Recent Plans (works without API key!) -->
+                <div id="home-recent-section" class="mt-7">
+                    <div class="inline-flex flex-wrap items-center justify-center gap-2 text-xs text-gmuted">
+                        <span data-i18n="recent_local">Demo &amp; Saved Plans:</span>
+                        <div id="home-recent-pills" class="inline-flex flex-wrap items-center justify-center gap-1.5"></div>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <button type="button" data-scroll-catalog class="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-xs font-medium text-gmuted hover:text-gblue hover:border-blue-200 shadow-2xs transition">
+                        <span id="jump-catalog-label">Browse 90 verified centers &amp; clubs in Khujand</span>
+                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Catalog Showcase Section -->
+        <section id="catalog-section" class="no-print border-t border-gray-100 bg-[#FAFAFA]/80 py-12 sm:py-16">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <div class="inline-flex items-center gap-2 rounded-full bg-white border border-gray-200 px-3 py-1 text-xs font-medium text-gmuted mb-2.5 shadow-2xs">
+                            <span class="h-2 w-2 rounded-full bg-ggreen"></span>
+                            <span id="catalog-db-badge-text">Static JSON database (khujand_places.json) · 90 places</span>
+                        </div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-gink">
+                            <span data-i18n="catalog_title">Khujand Centers, Clubs &amp; Sports Catalog</span>
+                            <span id="catalog-count-heading" class="text-gblue">(90 options)</span>
+                        </h2>
+                        <p data-i18n="catalog_subtitle" class="mt-1.5 text-sm text-gmuted max-w-2xl">
+                            Educational centers, language schools, IT academies, robotics, clubs, swimming pools, sports sections, and creative studios in Khujand. Passed directly into Gemini AI for grounded recommendations.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto shrink-0">
+                        <div class="relative flex-1 sm:w-64">
+                            <svg class="h-4 w-4 text-gmuted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                            </svg>
+                            <input id="catalog-search-input" type="text" data-i18n-placeholder="catalog_search_placeholder" placeholder="Search: name, street, sport, 10 yrs..." class="w-full rounded-full border border-gray-200 bg-white pl-10 pr-4 py-2.5 text-sm text-gink placeholder:text-gray-400 focus:border-gblue focus:outline-none focus:ring-2 focus:ring-blue-100 shadow-2xs">
+                        </div>
+
+                        <select id="catalog-age-filter" class="rounded-full border border-gray-200 bg-white px-4 py-2.5 text-sm text-gink focus:border-gblue focus:outline-none focus:ring-2 focus:ring-blue-100 shadow-2xs">
+                            <option value="all" data-i18n="age_filter_all">Any age</option>
+                            <option value="5-7" data-i18n="age_filter_5_7">5–7 yrs</option>
+                            <option value="8-11" data-i18n="age_filter_8_11">8–11 yrs</option>
+                            <option value="12-16" data-i18n="age_filter_12_16">12–16 yrs</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="catalog-category-pills" class="flex flex-wrap items-center gap-2 mb-5"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs text-gmuted">
+                    <span id="catalog-status-text">Showing 12 of 90</span>
+                    <button type="button" id="catalog-quick-toggle-btn" class="font-medium text-gblue hover:underline">Show all (90)</button>
+                </div>
+
+                <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+                <div id="catalog-pagination-bar" class="mt-7 flex flex-wrap items-center justify-center gap-3">
+                    <button type="button" id="catalog-load-more-btn" class="inline-flex items-center gap-2 rounded-full bg-gblue px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 transition">
+                        <span>Show 12 more</span>
+                    </button>
+                    <button type="button" id="catalog-show-all-btn" class="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gink hover:border-gblue hover:text-gblue transition">
+                        <span>Show all</span>
+                    </button>
+                    <button type="button" id="catalog-collapse-btn" class="hidden inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gmuted hover:text-gink hover:bg-gray-50 transition">
+                        <span>Collapse to 12</span>
+                    </button>
+                </div>
+
+                <div id="catalog-empty" class="hidden rounded-2xl border border-dashed border-gray-300 bg-white p-10 text-center">
+                    <p data-i18n="catalog_empty_title" class="text-sm font-semibold text-gink">No centers matched your filter</p>
+                    <p data-i18n="catalog_empty_sub" class="mt-1 text-xs text-gmuted">Reset the filter or ask a free-form question above.</p>
+                    <button type="button" id="catalog-reset-btn" data-i18n="catalog_reset_btn" class="mt-4 rounded-full bg-gblue px-4 py-2 text-xs font-medium text-white hover:bg-blue-700 transition">Show all centers</button>
+                </div>
+
+                <p data-i18n="catalog_disclaimer" class="mt-7 text-xs text-gmuted leading-relaxed text-center max-w-3xl mx-auto">
+                    We never fabricate phone numbers or addresses: all contacts come from official and open Khujand sources.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODE B: GOOGLE SEARCH RESULTS VIEW                                    -->
+    <!-- ===================================================================== -->
+    <section id="results-view" class="flex-1 bg-[#FAFAFA]/60 hidden">
+        <div id="results-wrapper" class="mx-auto max-w-5xl px-4 sm:px-6 py-6 sm:py-8">
+
+            <!-- Loading Indicator -->
+            <div id="loading-state" class="no-print hidden space-y-6">
+                <div class="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm">
+                    <div class="flex items-center justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="relative flex h-3 w-3">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gblue opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-3 w-3 bg-gblue"></span>
+                            </span>
+                            <span id="loading-step-text" class="text-sm sm:text-base font-semibold text-gink">Analyzing...</span>
+                        </div>
+                        <span data-i18n="loading_provider" class="text-xs font-medium text-gmuted">Gemini AI · Khujand catalog</span>
+                    </div>
+                    <div class="google-progress-track"><div class="google-progress-bar"></div></div>
+                    <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <div class="loader-pill flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50/70 px-3 py-2 text-xs font-medium text-gblue transition">
+                            <span class="h-2 w-2 rounded-full bg-gblue"></span>
+                            <span data-i18n="loading_pill_1">1. Interests &amp; Khujand centers</span>
+                        </div>
+                        <div class="loader-pill flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-xs font-medium text-gmuted transition">
+                            <span class="h-2 w-2 rounded-full bg-gray-300"></span>
+                            <span data-i18n="loading_pill_2">2. Balanced week</span>
+                        </div>
+                        <div class="loader-pill flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-xs font-medium text-gmuted transition">
+                            <span class="h-2 w-2 rounded-full bg-gray-300"></span>
+                            <span data-i18n="loading_pill_3">3. Safety checklist</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Friendly Error Banner -->
+            <div id="results-error-state" class="no-print hidden">
+                <div class="rounded-2xl border border-red-200 bg-white p-6 shadow-sm">
+                    <div class="flex items-start gap-3.5">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-50 text-gred">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 data-i18n="error_heading" class="font-display text-base font-bold text-gink">Could not get a plan from Gemini AI</h3>
+                            <p id="results-error-message" class="mt-1.5 text-sm text-gray-700 leading-relaxed"></p>
+                            <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                                <button type="button" data-open-apikey data-i18n="btn_set_api_key" class="rounded-full bg-gblue px-4 py-2 text-xs sm:text-sm font-medium text-white hover:bg-blue-700 transition">Set API Key</button>
+                                <button type="button" id="open-demo-plan-btn" data-i18n="btn_try_demo_plan" class="rounded-full border border-emerald-300 bg-emerald-50 px-4 py-2 text-xs sm:text-sm font-semibold text-emerald-800 hover:bg-emerald-100 transition">Open Demo Plan (No Key)</button>
+                                <button type="button" id="retry-search-btn" data-i18n="btn_retry" class="rounded-full border border-gray-300 bg-white px-4 py-2 text-xs sm:text-sm font-medium text-gink hover:bg-gray-50 transition">Try again</button>
+                                <button type="button" data-open-history data-i18n="btn_open_history" class="rounded-full border border-gray-300 bg-white px-4 py-2 text-xs sm:text-sm font-medium text-gink hover:bg-gray-50 transition">History</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Structured Gemini Search Results -->
+            <div id="results-content" class="hidden space-y-6">
+                <div class="print-only border-b border-gray-300 pb-3 mb-4">
+                    <div class="flex items-baseline justify-between">
+                        <h1 data-i18n="footer_brand" class="text-xl font-bold text-gray-900">Khujand Activities &amp; Clubs Navigator</h1>
+                        <span data-i18n="print_header_sub" class="text-xs text-gray-500">Team Neuronit · Khujand Hack Day ’26</span>
+                    </div>
+                    <p id="print-query-text" class="mt-1 text-sm text-gray-700"></p>
+                </div>
+
+                <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2 text-xs text-gmuted">
+                        <span id="result-age-badge" class="hidden inline-flex items-center gap-1 rounded-full bg-blue-50 border border-blue-100 px-2.5 py-1 font-medium text-gblue"></span>
+                        <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 font-medium text-emerald-700">
+                            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                            </svg>
+                            <span id="result-saved-text">Saved locally</span>
+                        </span>
+                        <span id="result-date-text" class="text-xs text-gmuted"></span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="copy-plan-btn" class="inline-flex items-center gap-1.5 rounded-full border border-gray-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-medium text-gink hover:bg-gray-50 hover:border-gblue transition shadow-xs">
+                            <svg class="h-4 w-4 text-gblue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                            </svg>
+                            <span id="copy-plan-label" data-i18n="btn_copy_plan">Copy Plan for Family</span>
+                        </button>
+
+                        <button type="button" id="print-plan-btn" class="inline-flex items-center gap-1.5 rounded-full border border-gray-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-medium text-gink hover:bg-gray-50 hover:border-gray-400 transition shadow-xs">
+                            <svg class="h-4 w-4 text-gmuted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+                            </svg>
+                            <span data-i18n="btn_print_pdf">Print / PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1. Summary + Gemini Voice Player -->
+                <article class="print-card rounded-2xl border border-blue-200/80 bg-gradient-to-br from-[#EEF4FF] via-[#F7FAFF] to-white p-5 sm:p-6 shadow-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gblue">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+                            </svg>
+                            <span data-i18n="summary_heading">Gemini AI Overview</span>
+                        </div>
+                        <span id="result-lang-badge" class="hidden inline-flex items-center rounded-full bg-white border border-blue-100 px-2.5 py-0.5 text-[11px] font-semibold text-gblue"></span>
+                    </div>
+                    <p id="result-summary" class="text-base sm:text-[17px] leading-relaxed text-gink font-medium"></p>
+
+                    <div class="no-print mt-4 pt-3.5 border-t border-blue-100/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="gemini-speak-btn" class="inline-flex items-center gap-2 rounded-full bg-gblue px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-xs hover:bg-blue-700 transition disabled:opacity-60">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+                                </svg>
+                                <span id="gemini-speak-label" data-i18n="btn_speak_gemini">Gemini Voice: Read Aloud</span>
+                            </button>
+
+                            <button type="button" id="gemini-stop-audio-btn" class="hidden inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-semibold text-gred hover:bg-red-100 transition">
+                                <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
+                                <span data-i18n="btn_stop">Stop</span>
+                            </button>
+
+                            <select id="gemini-voice-select" class="rounded-full border border-blue-200 bg-white px-3 py-1.5 text-xs font-medium text-gink focus:border-gblue focus:outline-none">
+                                <option value="Aoede">Voice: Aoede</option>
+                                <option value="Puck">Voice: Puck</option>
+                                <option value="Kore">Voice: Kore</option>
+                            </select>
+                        </div>
+
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs text-gmuted">
+                            <input type="checkbox" id="auto-speak-toggle" checked class="h-4 w-4 rounded border-gray-300 text-gblue focus:ring-gblue">
+                            <span data-i18n="auto_speak_label">Auto-speak after voice query</span>
+                        </label>
+                    </div>
+
+                    <div id="gemini-audio-wrap" class="no-print hidden mt-3 rounded-xl border border-blue-100 bg-white/90 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center gap-2.5">
+                        <span id="gemini-audio-meta" class="text-[11px] font-semibold text-gblue shrink-0">Gemini Voice</span>
+                        <audio id="gemini-audio-player" controls class="w-full h-9"></audio>
+                    </div>
+                </article>
+
+                <!-- 2. Recommended Activities -->
+                <section class="print-section">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                        <h2 class="font-display text-lg font-bold text-gink flex items-center gap-2">
+                            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-gblue text-sm">1</span>
+                            <span data-i18n="section_activities">Recommended Centers, Clubs &amp; Sections in Khujand</span>
+                        </h2>
+                        <span id="activities-count-label" class="text-xs text-gmuted"></span>
+                    </div>
+                    <div id="result-activities-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+                </section>
+
+                <!-- 3. Balanced Weekly Plan -->
+                <section class="print-section">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                        <h2 class="font-display text-lg font-bold text-gink flex items-center gap-2">
+                            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 text-sm">2</span>
+                            <span data-i18n="section_weekly">Balanced Weekly Plan Without Overload</span>
+                        </h2>
+                        <span data-i18n="weekly_badge" class="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2.5 py-0.5 font-medium">With school &amp; rest</span>
+                    </div>
+                    <div class="print-card overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xs">
+                        <div id="result-weekly-plan" class="divide-y divide-gray-100"></div>
+                    </div>
+                </section>
+
+                <!-- 4 & 5. Safety Questions & Preparation Checklist -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <section class="print-card rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-xs">
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <div>
+                                <h2 class="font-display text-base sm:text-lg font-bold text-gink flex items-center gap-2">
+                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-red-50 text-gred text-sm">3</span>
+                                    <span data-i18n="section_safety">5 Safety Questions Before Paying</span>
+                                </h2>
+                                <p data-i18n="section_safety_sub" class="text-xs text-gmuted mt-1">Coach qualification, safety, and transparent pricing checklist</p>
+                            </div>
+                            <span id="safety-progress" class="no-print shrink-0 rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-semibold text-gmuted">0 / 5</span>
+                        </div>
+                        <ul id="result-safety-list" class="space-y-2.5"></ul>
+                    </section>
+
+                    <section class="print-card rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 shadow-xs">
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <div>
+                                <h2 class="font-display text-base sm:text-lg font-bold text-gink flex items-center gap-2">
+                                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-700 text-sm">4</span>
+                                    <span data-i18n="section_prep">First-Day Preparation Checklist</span>
+                                </h2>
+                                <p data-i18n="section_prep_sub" class="text-xs text-gmuted mt-1">What the child and family should prepare in advance</p>
+                            </div>
+                            <span id="prep-progress" class="no-print shrink-0 rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-semibold text-gmuted">0 / 5</span>
+                        </div>
+                        <ul id="result-prep-list" class="space-y-2.5"></ul>
+                    </section>
+                </div>
+
+                <div class="no-print pt-2 text-center">
+                    <button type="button" data-scroll-catalog class="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-5 py-2.5 text-xs sm:text-sm font-medium text-gink hover:border-gblue hover:text-gblue transition shadow-2xs">
+                        <span id="results-view-catalog-label">Browse full Khujand catalog (90)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="no-print border-t border-gray-100 bg-white">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gmuted">
+            <div>
+                <strong data-i18n="footer_brand" class="font-medium text-gink">Khujand Activities &amp; Clubs Navigator</strong>
+                · <span data-i18n="footer_meta">Team Neuronit · Khujand Hack Day ’26 (Smart City)</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+                <button type="button" data-scroll-catalog data-i18n="nav_catalog" class="hover:text-gblue hover:underline transition">Catalog</button>
+                <button type="button" data-open-about data-i18n="nav_about" class="hover:text-gblue hover:underline transition">About</button>
+                <button type="button" data-open-history data-i18n="nav_history" class="hover:text-gblue hover:underline transition">History</button>
+                <button type="button" data-open-apikey data-i18n="nav_api_key" class="hover:text-gblue hover:underline transition">API Key</button>
+                <span class="hidden sm:inline text-gray-400">Static Web · GitHub Pages · Gemini API</span>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- API Key Settings Modal -->
+<div id="apikey-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-[2px] p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl border border-gray-100">
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <h2 data-i18n="apikey_modal_title" class="font-display text-lg font-bold text-gink">Google Gemini API Settings</h2>
+                <p data-i18n="apikey_modal_sub" class="text-xs text-gmuted mt-0.5">Stored locally in your browser (localStorage)</p>
+            </div>
+            <button type="button" data-close-apikey class="rounded-full p-2 text-gmuted hover:bg-gray-100 transition">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+        </div>
+
+        <form id="apikey-form" class="space-y-4">
+            <div>
+                <label for="apikey-input" class="block text-xs font-semibold text-gink mb-1.5">GEMINI_API_KEY</label>
+                <input id="apikey-input" type="password" autocomplete="off" placeholder="AIza... or AQ...." class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm text-gink focus:border-gblue focus:outline-none focus:ring-2 focus:ring-blue-100">
+                <p data-i18n="apikey_help" class="mt-1.5 text-[11px] text-gmuted leading-relaxed">
+                    Get a free API key at aistudio.google.com. Your key never leaves your browser except to call Google Gemini API directly.
+                </p>
+            </div>
+
+            <div>
+                <label for="model-select" class="block text-xs font-semibold text-gink mb-1.5">GEMINI_MODEL</label>
+                <select id="model-select" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm text-gink focus:border-gblue focus:outline-none">
+                    <option value="gemini-2.5-flash">gemini-2.5-flash (auto-fallback enabled)</option>
+                    <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (fast)</option>
+                    <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+                    <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+                </select>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2">
+                <button type="button" id="apikey-clear-btn" data-i18n="btn_clear_key" class="rounded-full border border-red-200 bg-red-50 px-4 py-2 text-xs font-semibold text-gred hover:bg-red-100 transition">Clear key</button>
+                <div class="flex items-center gap-2">
+                    <button type="button" data-close-apikey data-i18n="voice_cancel" class="rounded-full border border-gray-300 px-4 py-2 text-xs font-medium text-gink hover:bg-gray-50 transition">Cancel</button>
+                    <button type="submit" data-i18n="btn_save_key" class="rounded-full bg-gblue px-5 py-2 text-xs font-semibold text-white hover:bg-blue-700 transition">Save</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- About & Problem Modal -->
+<div id="about-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-[2px] p-4" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white shadow-2xl border border-gray-100">
+        <div class="sticky top-0 z-10 flex items-center justify-between border-b border-gray-100 bg-white/95 backdrop-blur px-6 py-4">
+            <div>
+                <h2 data-i18n="about_title" class="font-display text-lg font-bold text-gink">About &amp; Problem</h2>
+                <p data-i18n="about_sub" class="text-xs text-gmuted">Khujand Hack Day ’26 · Team Neuronit · Smart City</p>
+            </div>
+            <button type="button" data-close-about class="rounded-full p-2 text-gmuted hover:bg-gray-100 transition">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+        </div>
+
+        <div class="p-6 space-y-5">
+            <div class="rounded-2xl bg-gradient-to-br from-blue-50/80 via-white to-emerald-50/50 border border-blue-100 p-5">
+                <span data-i18n="about_badge" class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-gblue shadow-sm border border-blue-100 mb-3">About the Project</span>
+                <p data-i18n-html="about_desc_html" class="text-sm sm:text-base leading-relaxed text-gink"></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-2xl border border-red-100 bg-red-50/40 p-5">
+                    <div data-i18n="problem_title" class="text-red-700 font-semibold text-sm mb-2">Problem — How Parents Search Today</div>
+                    <p data-i18n="problem_desc" class="text-sm leading-relaxed text-gray-700"></p>
+                </div>
+                <div class="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5">
+                    <div data-i18n="solution_title" class="text-emerald-700 font-semibold text-sm mb-2">Solution — Our Approach</div>
+                    <p data-i18n-html="solution_desc_html" class="text-sm leading-relaxed text-gray-700"></p>
+                </div>
+            </div>
+
+            <div class="rounded-2xl border border-gray-200 bg-gray-50/70 p-5">
+                <h3 data-i18n="audience_title" class="text-sm font-semibold text-gink">Who It Is For</h3>
+                <p data-i18n-html="audience_desc_html" class="text-sm text-gmuted mt-1"></p>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-100 bg-gray-50/60 px-6 py-3.5 flex items-center justify-between">
+            <span class="text-xs text-gmuted">Static GitHub Pages Edition · Google Gemini API</span>
+            <button type="button" data-close-about data-i18n="about_close_cta" class="rounded-full bg-gblue px-5 py-2 text-sm font-medium text-white hover:bg-blue-700 transition">Go to Search</button>
+        </div>
+    </div>
+</div>
+
+<!-- History Drawer (localStorage + Demo Plans) -->
+<div id="history-drawer" class="no-print fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+    <div data-close-history class="absolute inset-0 bg-black/35 backdrop-blur-[1px]"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl border-l border-gray-200 flex flex-col">
+        <div class="flex items-center justify-between border-b border-gray-100 px-5 py-4">
+            <div>
+                <h2 data-i18n="history_title" class="font-display text-base font-bold text-gink">Query History (localStorage)</h2>
+                <p data-i18n="history_sub" class="text-xs text-gmuted mt-0.5">Reopen any saved or demo plan in 1 click</p>
+            </div>
+            <button type="button" data-close-history class="rounded-full p-2 text-gmuted hover:bg-gray-100 transition">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+        </div>
+
+        <div class="px-5 py-3 border-b border-gray-100 bg-gray-50/70">
+            <input id="history-filter-input" type="text" data-i18n-placeholder="history_filter_placeholder" placeholder="Filter saved queries..." class="w-full rounded-full border border-gray-200 bg-white px-4 py-2 text-sm text-gink placeholder:text-gray-400 focus:border-gblue focus:outline-none">
+        </div>
+
+        <div id="history-list" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+
+        <div class="border-t border-gray-100 px-5 py-3 bg-gray-50/60 flex items-center justify-between text-xs text-gmuted">
+            <span>Storage: <code class="font-mono text-gray-700">localStorage</code></span>
+            <button type="button" id="clear-history-btn" data-i18n="btn_clear_history" class="text-gred font-medium hover:underline">Clear my history</button>
+        </div>
+    </div>
+</div>
+
+<!-- Voice Recording Modal -->
+<div id="voice-recorder-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-[2px] p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-md rounded-3xl bg-white p-6 sm:p-7 shadow-2xl border border-gray-100 text-center">
+        <div class="mx-auto mb-4 relative flex h-20 w-20 items-center justify-center">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-35"></span>
+            <span class="relative flex h-16 w-16 items-center justify-center rounded-full bg-gred text-white shadow-lg">
+                <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+                </svg>
+            </span>
+        </div>
+
+        <h3 data-i18n="voice_modal_title" class="font-display text-lg font-bold text-gink">Listening to your request...</h3>
+        <p data-i18n="voice_modal_sub" class="mt-1 text-xs sm:text-sm text-gmuted">Speak freely in English, Русский, or Тоҷикӣ</p>
+
+        <div class="mt-5 flex items-center justify-center gap-4">
+            <div class="flex items-center gap-1 h-7" aria-hidden="true">
+                <span class="voice-bar w-1 h-5 rounded-full bg-[#4285F4]" style="animation-delay:0ms"></span>
+                <span class="voice-bar w-1 h-7 rounded-full bg-[#EA4335]" style="animation-delay:150ms"></span>
+                <span class="voice-bar w-1 h-6 rounded-full bg-[#FBBC04]" style="animation-delay:300ms"></span>
+                <span class="voice-bar w-1 h-7 rounded-full bg-[#34A853]" style="animation-delay:450ms"></span>
+                <span class="voice-bar w-1 h-5 rounded-full bg-[#4285F4]" style="animation-delay:600ms"></span>
+            </div>
+            <span id="voice-timer" class="font-mono text-lg font-bold text-gink tabular-nums">00:00</span>
+        </div>
+
+        <p data-i18n="voice_modal_example" class="mt-3 text-[11px] text-gmuted"></p>
+
+        <div class="mt-6 flex items-center justify-center gap-3">
+            <button type="button" id="voice-cancel-btn" data-i18n="voice_cancel" class="rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gink hover:bg-gray-50 transition">Cancel</button>
+            <button type="button" id="voice-stop-send-btn" class="inline-flex items-center gap-2 rounded-full bg-gblue px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 transition">
+                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
+                <span data-i18n="voice_stop_send">Stop &amp; Search</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast-notification" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 rounded-full bg-gink px-5 py-2.5 text-sm font-medium text-white shadow-lg">
+    <svg class="h-4 w-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+    </svg>
+    <span id="toast-text"></span>
+</div>
+
+<script src="./data/bundled_data.js"></script>
+<script src="./assets/js/gemini.js"></script>
+<script src="./assets/js/app.js"></script>
+</body>
+</html>

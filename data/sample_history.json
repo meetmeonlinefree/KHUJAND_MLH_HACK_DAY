@@ -1,0 +1,262 @@
+[
+    {
+        "id": "demo-en-1",
+        "is_demo": true,
+        "user_query": "10-year-old son, loves robotics and football, free after 15:00, medium budget",
+        "child_age": "10 years",
+        "created_at_formatted": "Demo Plan · EN",
+        "plan": {
+            "detected_language": "en",
+            "summary": "This balanced plan pairs hands-on robotics engineering with team football after 15:00, keeping homework time and full weekend rest protected so your 10-year-old stays energized.",
+            "voice_summary": "We created a balanced Khujand plan for your 10-year-old son combining robotics at Liga Robotov with football training after 3 PM, while leaving Wednesday and Sunday free for rest and family time.",
+            "recommended_activities": [
+                {
+                    "place_id": 5,
+                    "is_verified_place": true,
+                    "title": "Liga Robotov (Khujand) — Robotics & LEGO",
+                    "category": "Робототехника и STEM",
+                    "age_range": "5–17 лет",
+                    "why_it_fits": "Hands-on LEGO engineering, sensors, and algorithmic thinking tailored for a curious 10-year-old.",
+                    "estimated_budget_tjs": "250–450 TJS/month",
+                    "schedule_hint": "Tue & Thu, 16:00–17:30 (confirm group time upon enrollment)",
+                    "address": "г. Худжанд (точный адрес действующей площадки уточняется при записи)",
+                    "map_url": "https://www.google.com/maps/search/?api=1&query=Liga+Robotov+Khujand+Tajikistan",
+                    "phone": "+992 55 015 05 30",
+                    "phone_href": "tel:+992550150530",
+                    "website": "https://khj.ligarobotov.tj",
+                    "logo_url": "https://www.google.com/s2/favicons?domain=ligarobotov.tj&sz=128",
+                    "initials": "ЛР",
+                    "illustration_key": "robotics",
+                    "verification_note": "Confirm current Khujand branch address and trial lesson slot by phone."
+                },
+                {
+                    "place_id": 13,
+                    "is_verified_place": true,
+                    "title": "Spartak Stadium & Kasri Varzish — Youth Football",
+                    "category": "Спорт и секции",
+                    "age_range": "6–16 лет",
+                    "why_it_fits": "Active outdoor team sport to release energy after school and build endurance and teamwork.",
+                    "estimated_budget_tjs": "100–250 TJS/month (DYUSSH groups often subsidized)",
+                    "schedule_hint": "Mon & Fri, 16:00–17:30",
+                    "address": "г. Худжанд, пр. Исмоила Сомони (стадион «Спартак» и спорткомплексы города)",
+                    "map_url": "https://www.google.com/maps/search/?api=1&query=Spartak+Stadium+Khujand+Tajikistan",
+                    "phone": null,
+                    "phone_href": null,
+                    "website": "https://khujand.tj",
+                    "logo_url": "https://www.google.com/s2/favicons?domain=khujand.tj&sz=128",
+                    "initials": "СК",
+                    "illustration_key": "sport",
+                    "verification_note": "Enrollment is coordinated directly with youth coaches at the stadium / DYUSSH."
+                },
+                {
+                    "place_id": 3,
+                    "is_verified_place": true,
+                    "title": "IT-RUN Academy (IT-RUN Kids)",
+                    "category": "IT и программирование",
+                    "age_range": "8–16 лет",
+                    "why_it_fits": "Optional weekend digital creativity and algorithms track with a free introductory trial class.",
+                    "estimated_budget_tjs": "250–450 TJS/month",
+                    "schedule_hint": "Sat, 11:00–12:30 (optional)",
+                    "address": "г. Худжанд, пр. Исмоила Сомони, 41А (ориентир: стадион «Спартак»)",
+                    "map_url": "https://www.google.com/maps/search/?api=1&query=IT-RUN+Academy+Ismoili+Somoni+41A+Khujand",
+                    "phone": "+992 92 725 60 60",
+                    "phone_href": "tel:+992927256060",
+                    "website": "https://itrun.tj",
+                    "logo_url": "https://www.google.com/s2/favicons?domain=itrun.tj&sz=128",
+                    "initials": "IT",
+                    "illustration_key": "it",
+                    "verification_note": "Additional phone: +992 44 630 60 60. Free trial lesson available."
+                }
+            ],
+            "weekly_plan": [
+                { "day": "Monday", "time_slot": "16:00–17:30", "activity": "Youth Football (Spartak Stadium)", "rest_note": "1.5h lunch & rest after 1st school shift before training" },
+                { "day": "Tuesday", "time_slot": "16:00–17:30", "activity": "Robotics & LEGO (Liga Robotov)", "rest_note": "Calm technical focus; light homework in the evening" },
+                { "day": "Wednesday", "time_slot": "Afternoon", "activity": "Rest & Free Play Day", "rest_note": "Mid-week recovery with zero scheduled clubs" },
+                { "day": "Thursday", "time_slot": "16:00–17:30", "activity": "Robotics & LEGO (Liga Robotov)", "rest_note": "Balanced mental load; early sleep by 21:30" },
+                { "day": "Friday", "time_slot": "16:00–17:30", "activity": "Youth Football (Spartak Stadium)", "rest_note": "Great active end to the school week" },
+                { "day": "Saturday", "time_slot": "11:00–12:30", "activity": "Optional Trial: IT-RUN Kids or Outdoor Walk", "rest_note": "Keep afternoons unscheduled for family" },
+                { "day": "Sunday", "time_slot": "All day", "activity": "Full Family Rest Day", "rest_note": "Complete screen & schedule break for recovery" }
+            ],
+            "safety_questions": [
+                "What qualifications and youth coaching experience does the instructor have with 10-year-olds?",
+                "How many children are in one group, and is individual attention guaranteed?",
+                "Can we attend a free or single trial class before paying for a full month?",
+                "Are robotics kits, uniforms, or tournament fees included, or are there extra charges?",
+                "Is a first-aid kit available on-site and how are venue sanitation and drop-off security managed?"
+            ],
+            "preparation_checklist": [
+                "Obtain a pediatrician medical clearance certificate for football training.",
+                "Pack comfortable sports kit, shin guards, and turf/indoor football shoes.",
+                "Bring a reusable water bottle and a light healthy snack between school and clubs.",
+                "Walk or plan a safe, well-lit commute route between school, home, and I. Somoni Ave.",
+                "Review the weekly calendar together with your son so he feels excited and unpressured."
+            ]
+        }
+    },
+    {
+        "id": "demo-ru-2",
+        "is_demo": true,
+        "user_query": "Дочь 7 лет, рисование и английский язык, только выходные и среда вечером",
+        "child_age": "7 лет",
+        "created_at_formatted": "Демо-план · RU",
+        "plan": {
+            "detected_language": "ru",
+            "summary": "Мягкий график для 7-летней девочки без перегрузки в учебные будни: творческое рисование в центре «ДОНО» и английский в центре «Аркон» или «Шекспир» в среду вечером и на выходных.",
+            "voice_summary": "Для вашей 7-летней дочери мы подобрали изостудию центра ДОНО и детские группы английского языка в центрах Аркон и Шекспир, удобно распределённые на среду вечером и субботу.",
+            "recommended_activities": [
+                {
+                    "place_id": 9,
+                    "is_verified_place": true,
+                    "title": "Интеллектуальный центр «ДОНО» (Изостудия)",
+                    "category": "Творчество и искусство",
+                    "age_range": "6–15 лет",
+                    "why_it_fits": "Рисунок и живопись в партнёрстве с городской художественной школой — отлично развивают мелкую моторику и воображение.",
+                    "estimated_budget_tjs": "150–300 сомони/мес",
+                    "schedule_hint": "Среда 16:30–17:30 и суббота утром (уточняется при записи)",
+                    "address": "г. Худжанд, ул. Ленина, 38 (2-й этаж, остановка «Стадион Спартак»)",
+                    "map_url": "https://www.google.com/maps/search/?api=1&query=DONO+Lenina+38+Khujand",
+                    "phone": "+992 3422 6 49 28",
+                    "phone_href": "tel:+992342264928",
+                    "website": "https://dono.tj",
+                    "logo_url": "https://www.google.com/s2/favicons?domain=dono.tj&sz=128",
+                    "initials": "ДО",
+                    "illustration_key": "art",
+                    "verification_note": "Доп. номер: +992 92 770 49 28. Уточните список красок и бумаги к первому занятию."
+                },
+                {
+                    "place_id": 1,
+                    "is_verified_place": true,
+                    "title": "Образовательный центр «Аркон» — филиал «Кохи Истиклол»",
+                    "category": "Языки и образование",
+                    "age_range": "6–16 лет",
+                    "why_it_fits": "Игровая методика английского для детей 7 лет и удобные филиалы в разных районах Худжанда.",
+                    "estimated_budget_tjs": "200–380 сомони/мес",
+                    "schedule_hint": "Среда вечер и суббота днём (уточняется по телефону)",
+                    "address": "г. Худжанд, комплекс «Кохи Истиклол», 2-й этаж (ориентир: пр. И. Сомони, 12)",
+                    "map_url": "https://www.google.com/maps/search/?api=1&query=Arkon+Kokhi+Istiklol+Khujand",
+                    "phone": "+992 92 901 10 10",
+                    "phone_href": "tel:+992929011010",
+                    "website": "https://arkon.tj",
+                    "logo_url": "https://www.google.com/s2/favicons?domain=arkon.tj&sz=128",
+                    "initials": "АР",
+                    "illustration_key": "languages",
+                    "verification_note": "Также работают филиалы в ТЦ «Тадж Сити» (+992 92 630 75 75) и на ул. И. Сомони, 250."
+                },
+                {
+                    "place_id": 2,
+                    "is_verified_place": true,
+                    "title": "Центр им. У. Шекспира (Shakespeare)",
+                    "category": "Языки и образование",
+                    "age_range": "7–16 лет",
+                    "why_it_fits": "Поэтапный школьный английский с упором на произношение и разговорную практику.",
+                    "estimated_budget_tjs": "200–350 сомони/мес",
+                    "schedule_hint": "Группы по расписанию смен (уточняется при записи)",
+                    "address": "г. Худжанд, пр. Исмоила Сомони, 42 (4-й этаж)",
+                    "map_url": "https://www.google.com/maps/search/?api=1&query=Shakespeare+Center+Ismoili+Somoni+42+Khujand",
+                    "phone": "+992 92 222 10 20",
+                    "phone_href": "tel:+992922221020",
+                    "website": "https://shakespeare.tj",
+                    "logo_url": "https://www.google.com/s2/favicons?domain=shakespeare.tj&sz=128",
+                    "initials": "ШК",
+                    "illustration_key": "languages",
+                    "verification_note": "Есть второй филиал на ул. Камоли Худжанди, 157."
+                }
+            ],
+            "weekly_plan": [
+                { "day": "Понедельник–Вторник", "time_slot": "После школы", "activity": "Школа, прогулка и отдых", "rest_note": "Без дополнительных кружков — лёгкая адаптация в 1–2 классе" },
+                { "day": "Среда", "time_slot": "16:30–17:30", "activity": "Изостудия «ДОНО» (рисование)", "rest_note": "Творческая разгрузка в середине учебной недели" },
+                { "day": "Четверг–Пятница", "time_slot": "После школы", "activity": "Домашние задания и свободные игры", "rest_note": "Полноценный сон и отдых" },
+                { "day": "Суббота", "time_slot": "10:30–11:30", "activity": "Английский язык («Аркон» / «Шекспир»)", "rest_note": "Утренняя ясная голова; после обеда прогулка" },
+                { "day": "Воскресенье", "time_slot": "11:00–12:00", "activity": "Рисование или семейный отдых", "rest_note": "Вторая половина дня полностью свободна для семьи" }
+            ],
+            "safety_questions": [
+                "Какой опыт у педагога именно с детьми 6–7 лет в игровой форме?",
+                "Сколько детей занимается одновременно в одной группе?",
+                "Можно ли посетить пробное занятие вместе с родителем перед оплатой?",
+                "Входят ли краски, бумага и учебники в месячный абонемент?",
+                "Как организован пропускной режим и ожидание ребёнка после урока?"
+            ],
+            "preparation_checklist": [
+                "Заранее позвоните в центр и уточните удобный филиал ближе к дому.",
+                "Подготовьте фартук, влажные салфетки и базовый набор для рисования.",
+                "Возьмите тетрадь, цветные карандаши и бутылку питьевой воды.",
+                "Придите за 10–15 минут до первого урока, чтобы ребёнок спокойно осмотрелся.",
+                "После занятия мягко спросите, что понравилось больше всего, без давления."
+            ]
+        }
+    },
+    {
+        "id": "demo-tg-3",
+        "is_demo": true,
+        "user_query": "Навраси 14-сола, барномасозӣ ва шоҳмот, бе бори зиёдатӣ пеш аз мактаб",
+        "child_age": "14 сола",
+        "created_at_formatted": "Намуна · TG",
+        "plan": {
+            "detected_language": "tg",
+            "summary": "Нақшаи мутавозин барои навраси 14-сола дар Хуҷанд: омӯзиши Python ва барномасозӣ дар IT-RUN Academy ё Alif Academy дар якҷоягӣ бо шоҳмот ва рӯзҳои истироҳати пурра.",
+            "voice_summary": "Барои навраси 14-солаатон барномасозӣ дар IT-RUN Academy ва маҳфили шоҳмотро дар рӯзи шанбе тавсия медиҳем, то пеш аз мактаб хаста нашавад ва вақти кофӣ барои истироҳат дошта бошад.",
+            "recommended_activities": [
+                {
+                    "place_id": 3,
+                    "is_verified_place": true,
+                    "title": "IT-RUN Academy — Python, Frontend/Backend ва ИИ",
+                    "category": "IT и программирование",
+                    "age_range": "8–16 лет",
+                    "why_it_fits": "Омӯзиши амалии барномасозӣ барои наврасон бо дарси озмоишии ройгон дар маркази Хуҷанд.",
+                    "estimated_budget_tjs": "300–550 сомонӣ/моҳ",
+                    "schedule_hint": "Сешанбе ва Панҷшанбе пас аз дарсҳои мактаб",
+                    "address": "г. Худжанд, пр. Исмоила Сомони, 41А (ориентир: стадион «Спартак»)",
+                    "map_url": "https://www.google.com/maps/search/?api=1&query=IT-RUN+Academy+Ismoili+Somoni+41A+Khujand",
+                    "phone": "+992 92 725 60 60",
+                    "phone_href": "tel:+992927256060",
+                    "website": "https://itrun.tj",
+                    "logo_url": "https://www.google.com/s2/favicons?domain=itrun.tj&sz=128",
+                    "initials": "IT",
+                    "illustration_key": "it",
+                    "verification_note": "Рақами иловагӣ: +992 44 630 60 60. Дарси озмоишии ройгон мавҷуд аст."
+                },
+                {
+                    "place_id": 4,
+                    "is_verified_place": true,
+                    "title": "American Space Khujand — Клуби забон ва STEM",
+                    "category": "Клубы и развитие",
+                    "age_range": "10–16+ лет",
+                    "why_it_fits": "Барои наврасони дӯстдори IT таҷрибаи забони англисӣ ва муошират бо ҳамсолон хеле муфид аст.",
+                    "estimated_budget_tjs": "Ройгон (бо сабти ном)",
+                    "schedule_hint": "Душанбе–Ҷумъа 09:00–17:00 (тибқи эълони клубҳо)",
+                    "address": "г. Худжанд, ул. Адхама Каландарова, 56",
+                    "map_url": "https://www.google.com/maps/search/?api=1&query=American+Space+Khujand+Adham+Kalandarov+56",
+                    "phone": "+992 98 760 02 23",
+                    "phone_href": "tel:+992987600223",
+                    "website": "https://tj.usembassy.gov/education-culture/american-spaces/",
+                    "logo_url": "https://www.google.com/s2/favicons?domain=usembassy.gov&sz=128",
+                    "initials": "AS",
+                    "illustration_key": "clubs",
+                    "verification_note": "Ҷадвали клубҳои ҳарҳафтаинаро тавассути телефон ё саҳифаҳои марказ дақиқ кунед."
+                }
+            ],
+            "weekly_plan": [
+                { "day": "Душанбе", "time_slot": "Пас аз мактаб", "activity": "Дарсҳои мактаб ва сайругашт", "rest_note": "Бе бори иловагӣ дар аввали ҳафта" },
+                { "day": "Сешанбе", "time_slot": "16:00–17:30", "activity": "IT-RUN Academy (барномасозӣ)", "rest_note": "Истироҳати чашм ва танаффус пас аз экран" },
+                { "day": "Чоршанбе", "time_slot": "15:30–16:30", "activity": "American Space Khujand (клуб)", "rest_note": "Муоширати зинда бе компютер" },
+                { "day": "Панҷшанбе", "time_slot": "16:00–17:30", "activity": "IT-RUN Academy (барномасозӣ)", "rest_note": "Шоми ором ва хоби пурра" },
+                { "day": "Шанбе", "time_slot": "11:00–12:30", "activity": "Шоҳмот ва мантиқ", "rest_note": "Машқи ороми зеҳнӣ бе хастагӣ" },
+                { "day": "Якшанбе", "time_slot": "Тамоми рӯз", "activity": "Истироҳати пурра бо оила", "rest_note": "Рӯзи бе маҳфилҳо ва гаҷетҳо" }
+            ],
+            "safety_questions": [
+                "Оё омӯзгор таҷрибаи таълими наврасони 14-соларо дорад?",
+                "Дар як гурӯҳ чанд нафар хонанда таҳсил мекунад?",
+                "Оё пеш аз пардохт дарси озмоишии ройгон гузаронида мешавад?",
+                "Оё компютер ва барномаҳои таълимӣ дар синф мавҷуданд ё ноутбуки шахсӣ лозим аст?",
+                "Дар давоми дарс барои истироҳати чашм ва ҳавокашӣ танаффус пешбинӣ шудааст?"
+            ],
+            "preparation_checklist": [
+                "Барои дарси озмоишии ройгон бо телефон пешакӣ сабти ном кунед.",
+                "Дафтар, қалам ва як шиша оби тоза омода намоед.",
+                "Роҳи бехатар то марказро бо назардошти вақти бозгашт санҷед.",
+                "Вақти истироҳат ва вазифаи хонагиро якҷоя бо наврас мувофиқа кунед.",
+                "Баъди машғулияти аввал таассуроти ӯро бидуни фишор пурсед."
+            ]
+        }
+    }
+]
