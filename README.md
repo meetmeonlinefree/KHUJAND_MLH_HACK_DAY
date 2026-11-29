@@ -5,6 +5,19 @@
 > **Team:** Neuronit  
 > **Special Category:** Best Use of the Google Gemini API
 
+<p>
+  <a href="https://docs.google.com/presentation/d/1Eo3xKMqAAM4g5sb7coFD-vh8NMtjfpwVk1ycUEf3KeE/edit?usp=sharing" target="_blank">
+    <img src="https://img.shields.io/badge/Presentation-Google_Slides-FBBC04?style=for-the-badge&logo=googleslides&logoColor=202124" alt="Presentation 👉🏿 Google Slides" />
+  </a>
+  &nbsp;
+  <a href="https://meetmeonlinefree.github.io/KHUJAND_MLH_HACK_DAY" target="_blank">
+    <img src="https://img.shields.io/badge/Project_Demo-Live_GitHub_Pages-1A73E8?style=for-the-badge&logo=githubpages&logoColor=white" alt="Project Demo" />
+  </a>
+</p>
+
+- **Presentation** 👉🏿 [Google Slides](https://docs.google.com/presentation/d/1Eo3xKMqAAM4g5sb7coFD-vh8NMtjfpwVk1ycUEf3KeE/edit?usp=sharing)
+- **Project Demo** 👉🏿 [https://meetmeonlinefree.github.io/KHUJAND_MLH_HACK_DAY](https://meetmeonlinefree.github.io/KHUJAND_MLH_HACK_DAY)
+
 A **PHP / Laravel + MySQL** web application powered by the **Google Gemini API** in a minimalist Google Search-inspired interface. In under 1 minute, it helps parents of children and teens aged 5–16 in Khujand (Tajikistan) discover real local clubs, sports sections, and learning centers, generate a balanced weekly schedule without overload, and prepare safely for the first class.
 
 ![Khujand Activities & Clubs Navigator — Home Search Screen](docs/screenshots/01-home-search.png)
